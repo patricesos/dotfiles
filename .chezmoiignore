@@ -7,6 +7,8 @@
 Documents
 {{ else }}
 .config/hypr
+.config/fastfetch
+.config/kitty
 .config/qtile
 .bash_aliases
 .bash_profile
