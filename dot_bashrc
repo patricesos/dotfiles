@@ -51,8 +51,9 @@ gh-repo() {
   gh repo create --private "$@" --source . --remote origin
 }
 
-alias emacs="emacsclient -ca \"\""
-# alias emacs="emacsclient -nca 'emacs'"
+alias em="emacs"
+alias emq="emacs -Q $@"
+alias emc="emacs --init-directory=$@"
 alias doom-readd="chezmoi add ~/.config/doom/"
 
 # Eza
@@ -69,9 +70,9 @@ alias lazy='NVIM_APPNAME="nvim-lazy" nvim'
 alias anime="fastanime anilist"
 
 # YouTube Downloader
-alias yt-dlp="yt-dlp -P '~/Downloads' -o '%(title)s.%(ext)s'"
-alias video="yt-dlp -P '~/Downloads/video' -o '%(title)s.%(ext)s' --embed-chapters --write-subs --sub-format 'ass'"
-alias yt-inst="yt-dlp -P '~/Downloads/YouTube/' -f 'ba+bv' -o '%(title)s%(tags)s.%(ext)s --cookies-from-browser firefox'"
+alias yt-dlp="yt-dlp -P '~/Downloads' -o '%(title)s.%(ext)s' --cookies-from-browser firefox --js deno"
+alias video="yt-dlp -P '~/Downloads/video' -o '%(title)s.%(ext)s' --embed-chapters --write-subs --sub-format 'ass'  --cookies-from-browser firefox --js deno"
+alias yt-inst="yt-dlp -P '~/Downloads/YouTube/' -f 'ba+bv' -o '%(title)s%(tags)s.%(ext)s' --cookies-from-browser firefox"
 audio() {
   yt-dlp -P '~/Downloads/music' -f '140' -o '%(title)s.%(ext)s' "$@"
 }
@@ -98,8 +99,8 @@ alias gaffer=~/gaffer-linux
 # OLLAMA
 export OLLAMA_MODELS=~/.ollama/models
 
+#opencode
+#export PATH=~/.opencode/bin:PATH
+
 eval "$(starship init bash)"
 eval "$(zoxide init bash)"
-
-#opencode
-export PATH=~/.opencode/bin:PATH
