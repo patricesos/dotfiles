@@ -5,6 +5,7 @@
 
 {{ if ne .chezmoi.os "windows" }}
 Documents
+bootstrap
 {{ else }}
 .config/hypr
 .config/fastfetch
