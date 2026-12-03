@@ -1,17 +1,11 @@
-{{ if ne .chezmoi.os "linux" }}
-.config/hypr
-.config/doom
-{{ end }}
-
 {{ if ne .chezmoi.os "windows" }}
 Documents
-bootstrap
 {{ else }}
+bootstrap
+.config/fish
+.config/doom
 .config/hypr
 .config/fastfetch
 .config/kitty
 .config/qtile
-.bash_aliases
-.bash_profile
-.bashrc
 {{ end }}
