@@ -141,9 +141,6 @@ install-fonts() {
   install_single_font "Symbols Nerd Font" \
     "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.zip"
 
-  install_single_font "FiraCode" \
-    "https://github.com/tonsky/FiraCode/releases/latest/download/FiraCode.zip"
-
   fc-cache -vf ~/.local/share/fonts/
 
   # fc-list : family style | grep -i "Maple Mono"
@@ -251,7 +248,7 @@ install-dev() {
   manual_package_install "neovide" \
     "https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage"
 
-  sudo dnf install -y clang-format \
+  sudo dnf install -y  clang clang-format \
     neovim lazygit tmux uv cmake gcc \
     tmux zellij make pipx
 
@@ -284,7 +281,7 @@ install-emacs() {
   info "Installing Emacs and dependencies..."
 
   sudo dnf install -y emacs pandoc shellcheck \
-    shfmt pipx tree-sitter clang-format \
+    pipx tree-sitter clang-format \
     bash-language-server python3-pip automake \
     libpng-devel make poppler-devel cmake uv \
     poppler-glib-devel zlib-devel pkgconf \
