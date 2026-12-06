@@ -145,7 +145,6 @@
 ;; Keep the "total used in directory" line visible
 (setq dired-hide-details-hide-information-lines nil)
 (setopt dired-listing-switches "-lah --group-directories-first")
-
 (add-hook 'dired-mode #'dired-hide-details-mode)
 
 
