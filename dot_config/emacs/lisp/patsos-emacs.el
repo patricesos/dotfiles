@@ -44,6 +44,8 @@
   (create-lockfiles nil)
   (read-answer-short t)
   (use-short-answers t)
+  :hook
+  (add-hook 'dired-mode)
 
   :config
   (setopt auto-save-default t
