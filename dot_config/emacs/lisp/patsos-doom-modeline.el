@@ -28,5 +28,6 @@
 		   :right-divider-width 30
 		   :scroll-bar-width 8)))
 
+
 (provide 'patsos-doom-modeline)
 ;;; patsos-doom-modeline.el ends here
