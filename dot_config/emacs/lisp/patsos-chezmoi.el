@@ -6,6 +6,7 @@
   :straight t
   :init
   ;; Prefix map: C-c C <key>
+
   (defvar patsos-chezmoi-map (make-sparse-keymap)
 	"Keymap for chezmoi commands.")
   (global-set-key (kbd "C-c C") patsos-chezmoi-map)
