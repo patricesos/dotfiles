@@ -14,8 +14,6 @@
   ;; nothing installs it by default, so the setting above is inert without it.
   (add-hook 'compilation-filter-hook #'ansi-color-compilation-filter))
 
-
-
 (use-package cmake-mode
   :straight t
   :mode ("CMakeLists\\.txt\\'" "\\.cmake\\'"))
