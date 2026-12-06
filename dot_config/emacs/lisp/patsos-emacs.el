@@ -142,6 +142,7 @@
 
 ;; Also show symlink targets (they're hidden by default in this mode)
 (setq dired-hide-details-hide-symlink-targets nil)
+
 ;; Keep the "total used in directory" line visible
 (setq dired-hide-details-hide-information-lines nil)
 (setopt dired-listing-switches "-lh --group-directories-first")
