@@ -182,12 +182,13 @@ install-media() {
 	ffmpeg ffmpeg-libs --allowerasing
 
   sudo dnf group install -y \
-	   sound-and-video qbittorrent obs-studio mpv
+	   sound-and-video
 
   info "Installing Music packages..."
 
   sudo dnf install -y \
-	qsynth vmpk strawberry
+	   qsynth vmpk strawberry \
+	   qbittorrent obs-studio mpv
 }
 
 # =========================
