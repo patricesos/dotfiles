@@ -146,7 +146,6 @@
 (setq dired-hide-details-hide-information-lines nil)
 (setopt dired-listing-switches "-lh --group-directories-first")
 
-
 (global-set-key (kbd "C-x 1") #'toggle-delete-other-windows)
 
 (prefer-coding-system 'utf-8)
