@@ -139,7 +139,6 @@
 	  (ignore-errors (kill-buffer b))))
   (delete-other-windows))
 
-
 ;; Also show symlink targets (they're hidden by default in this mode)
 (setq dired-hide-details-hide-symlink-targets nil)
 
