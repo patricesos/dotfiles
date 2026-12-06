@@ -44,6 +44,7 @@
   (create-lockfiles nil)
   (read-answer-short t)
   (use-short-answers t)
+
   :hook
   (dired-mode . dired-hide-details-mode)
 
