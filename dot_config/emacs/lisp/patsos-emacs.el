@@ -139,7 +139,8 @@
 	  (ignore-errors (kill-buffer b))))
   (delete-other-windows))
 
-(setopt dired-listing-switches "-alFh --group-directories-first")
+(setopt dired-listing-switches "-lh --group-directories-first")
+(setq dired-hide-details-hide-symlink-targets nil)
 
 (global-set-key (kbd "C-x 1") #'toggle-delete-other-windows)
 
