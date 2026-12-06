@@ -144,7 +144,7 @@
 
 ;; Keep the "total used in directory" line visible
 (setq dired-hide-details-hide-information-lines nil)
-(setopt dired-listing-switches "-lh --group-directories-first")
+(setopt dired-listing-switches "-lah --group-directories-first")
 
 (global-set-key (kbd "C-x 1") #'toggle-delete-other-windows)
 
