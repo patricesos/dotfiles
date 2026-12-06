@@ -2,13 +2,6 @@
 ;;; Commentary:
 ;;; Code:
 
-(defvar patsos-chezmoi-source-dir
-  (expand-file-name "~/.local/share/chezmoi/")
-  "CHEZMOI source directory (run `chezmoi source-path' to confirm).")
-
-(defvar patsos-chezmoi-target-dir
-  (expand-file-name "~/.config/emacs/"))
-
 (use-package chezmoi
   :straight t
   :init
@@ -37,37 +30,52 @@
 	(add-hook 'chezmoi-mode-hook
 			  (lambda () (ligature-mode (if chezmoi-mode -1 1))))))
 
-(defun patsos-chezmoi--run (verb file)
-  "Run `chezmoi VERB FILE' asynchronously, without blocking Emacs."
-  (let ((proc (start-process "chezmoi" nil "chezmoi" verb file)))
+(defvar patsos-chezmoi-source-dir
+  (expand-file-name "~/.local/share/chezmoi/")
+  "CHEZMOI source directory (run `chezmoi source-path' to confirm).")
+
+(defvar patsos-chezmoi-target-dir
+  (expand-file-name "~/.config/emacs/"))
+
+(defun patsos-chezmoi--run (file &rest args)
+  "Run `chezmoi ARGS...' asynchronously; FILE is only used in messages."
+  (let ((proc (apply #'start-process "chezmoi" nil "chezmoi" args)))
 	(set-process-query-on-exit-flag proc nil)
 	(set-process-sentinel
 	 proc
 	 (lambda (p _event)
 	   (when (and (memq (process-status p) '(exit signal))
 				  (not (zerop (process-exit-status p))))
-		 (message "chezmoi %s failed for %s (not managed?)"
-				  verb (file-name-nondirectory file)))))))
+		 (message "chezmoi %s failed for %s"
+				  (car args) (file-name-nondirectory file)))))))
 
 (defun patsos-chezmoi-sync-on-save ()
-  "Re-add the saved file if it is already managed by chezmoi."
-  (when (and buffer-file-name
-			 (executable-find "chezmoi")
-			 (string-prefix-p patsos-chezmoi-target-dir
-							  (expand-file-name buffer-file-name))
+  "Keep chezmoi source and target in sync in both directions.
+Saving a live config file re-adds it to the source.
+Saving a source file applies it to the live config."
+  (when (and buffer-file-name (executable-find "chezmoi"))
+	(let ((file (expand-file-name buffer-file-name)))
+	  (cond
+	   ;; Target -> source
+	   ((and (string-prefix-p patsos-chezmoi-target-dir file)
 			 (not (string-match-p
 				   "/\\(straight\\|elpa\\|eln-cache\\|transient\\|auto-save-list\\)/"
-				   buffer-file-name)))
-	(patsos-chezmoi--run "re-add" buffer-file-name)))
+				   file)))
+		(patsos-chezmoi--run file "re-add" file))
+	   ;; Source -> target
+	   ((and (string-prefix-p patsos-chezmoi-source-dir file)
+			 (not (string-match-p "/\\.git/" file)))
+		(patsos-chezmoi--run file "apply" "--source-path" file))))))
 
 (defun patsos-chezmoi-add-current ()
   "Start tracking the current file in chezmoi (for new modules)."
   (interactive)
-  (patsos-chezmoi--run "add" buffer-file-name)
+  (patsos-chezmoi--run buffer-file-name "add" buffer-file-name)
   (message "chezmoi: adding %s" (file-name-nondirectory buffer-file-name)))
 
 (add-hook 'after-save-hook #'patsos-chezmoi-sync-on-save)
 (define-key patsos-chezmoi-map (kbd "a") #'patsos-chezmoi-add-current)
+
 
 (provide 'patsos-chezmoi)
 ;;; patsos-chezmoi.el ends here
