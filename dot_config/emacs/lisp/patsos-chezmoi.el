@@ -67,7 +67,6 @@
   (message "chezmoi: adding %s" (file-name-nondirectory buffer-file-name)))
 
 (add-hook 'after-save-hook #'patsos-chezmoi-sync-on-save)
-
 (define-key patsos-chezmoi-map (kbd "a") #'patsos-chezmoi-add-current)
 
 (provide 'patsos-chezmoi)
