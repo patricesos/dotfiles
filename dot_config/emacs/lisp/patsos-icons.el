@@ -40,7 +40,7 @@ Add \\='nerd to the list to use Nerd Font glyphs instead."
 (use-package nerd-icons-dired
   :straight t
   :hook
-  (dired-mode . patsos-icons-dired-mode-maybe))
+  (dired-mode . nerd-icons-dired-mode))
 
 ;; (use-package nerd-icons-ibuffer
 ;;   :straight t
