@@ -45,7 +45,7 @@
   (read-answer-short t)
   (use-short-answers t)
   :hook
-  (add-hook 'dired-mode)
+  (dired-mode . dired-hide-details-mode)
 
   :config
   (setopt auto-save-default t
