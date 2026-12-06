@@ -195,5 +195,8 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 ;; Load Customize's saved values last so they override module defaults.
 (load custom-file 'noerror)
 
+(require 'patsos-protmodeline)
+(patsos-protmodeline-mode 1)
+
 (provide 'init)
 ;;; init.el ends here
