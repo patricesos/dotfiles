@@ -141,5 +141,6 @@
 (global-set-key (kbd "C-x 1") #'toggle-delete-other-windows)
 
 (prefer-coding-system 'utf-8)
+
 (provide 'patsos-emacs)
 ;;; patsos-emacs.el ends here
