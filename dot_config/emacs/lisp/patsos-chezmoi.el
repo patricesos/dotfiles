@@ -76,6 +76,5 @@ Saving a source file applies it to the live config."
 (add-hook 'after-save-hook #'patsos-chezmoi-sync-on-save)
 (define-key patsos-chezmoi-map (kbd "a") #'patsos-chezmoi-add-current)
 
-
 (provide 'patsos-chezmoi)
 ;;; patsos-chezmoi.el ends here
