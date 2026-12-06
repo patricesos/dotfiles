@@ -137,7 +137,6 @@
   (delete-other-windows))
 
 (setopt dired-listing-switches "-alFh --group-directories-first")
-(setopt dired-hide-details-mode t)
 
 (global-set-key (kbd "C-x 1") #'toggle-delete-other-windows)
 
