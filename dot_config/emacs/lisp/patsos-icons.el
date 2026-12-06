@@ -10,6 +10,8 @@
 
 ;;; Code:
 
+(require 'nerd-icons)
+
 (defcustom patsos-icon-modules '(dired eshell ibuffer tab-bar)
   "List of Emacs Solo icon modules to enable.
 Controls which modules display file type icons.
@@ -56,7 +58,6 @@ Add \\='nerd to the list to use Nerd Font glyphs instead."
 ;;			  (mode 16 16 :left :elide) " "
 ;;			  filename-and-process)))
 
-(require 'nerd-icons)
 
 (defcustom patsos-icon-overrides
   '(("el"  . (nerd-icons-sucicon "nf-custom-emacs"))
