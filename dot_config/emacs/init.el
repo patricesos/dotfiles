@@ -197,4 +197,3 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 
 (provide 'init)
 ;;; init.el ends here
-;;; This is not saved
