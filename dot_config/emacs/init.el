@@ -152,7 +152,7 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 (require 'patsos-emacs)
 (require 'patsos-nerd-icons)
 (require 'patsos-dashboard)
-;; (require 'patsos-doom-modeline)
+(require 'patsos-doom-modeline)
 (require 'patsos-tabs)
 ;; (require 'sr-speedbar)
 
@@ -195,13 +195,13 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 ;; Load Customize's saved values last so they override module defaults.
 (load custom-file 'noerror)
 
-(load-file "~/.config/emacs/lisp/patsos-protmodeline.el")
-(require 'patsos-protmodeline)
+;; (load-file "~/.config/emacs/lisp/patsos-protmodeline.el")
+;; (require 'patsos-protmodeline)
 
-(patsos-protmodeline-mode 1)
+;; (patsos-protmodeline-mode 1)
 
-(setq patsos-protmodeline-show-position nil)          ; hide line:column
-(setq patsos-protmodeline-enable-which-function nil)  ; do not enable which-function
+;; (setq patsos-protmodeline-show-position nil)          ; hide line:column
+;; (setq patsos-protmodeline-enable-which-function nil)  ; do not enable which-function
 
 (provide 'init)
 ;;; init.el ends here
