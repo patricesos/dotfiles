@@ -2,6 +2,7 @@
 ;;; Commentary:
 ;;; Code:
 
+
 (use-package compile
   :ensure nil
   :defer t
@@ -13,6 +14,7 @@
   ;; `ansi-color-for-compilation-mode' is only consulted by this filter, and
   ;; nothing installs it by default, so the setting above is inert without it.
   (add-hook 'compilation-filter-hook #'ansi-color-compilation-filter))
+
 
 (use-package cmake-mode
   :straight t
