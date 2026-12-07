@@ -5,19 +5,17 @@ set -euo pipefail
 RED="\033[1;\e[31m"
 GREEN="\033[1;\e[32m"
 LIGHTGREEN="\033[32m"
-
 MAGNETA="\033[35m"
 ITALICRED="\033[3;${RED}m"
-
 YELLOW='\033[1;33m'
 NC='\033[0m'
 
 log() { echo -e "\n[+] $1\n"; }
 info() { echo -e "${GREEN}[INFO] $* ${NC}\n"; }
 warn() { echo -e "${YELLOW}[WARN] $* ${NC}\n"; }
-# error() {
-#     echo -e "${RED}[ERROR]${NC} $*";
-#           exit 1}
+error() {
+	echo -e "${RED}[ERROR]${NC} $* ${NC}\n";
+		  }
 
 # =========================
 # Manual Packages Install
@@ -37,74 +35,68 @@ manual_package_install() {
   mkdir -p ~/.local/bin/
 
   if ! command_exists "$package"; then
-    local tmp_dir
-    tmp_dir=$(mktemp -d)
+	local tmp_dir
+	tmp_dir=$(mktemp -d)
 
-    pushd "$tmp_dir" >/dev/null
+	pushd "$tmp_dir" >/dev/null
 
-    curl -L -o "$package" \
-      "$url"
+	curl -L -o "$package" \
+	  "$url"
 
-    type=$(file -b "$package")
+	type=$(file -b "$package")
 
-    if [[ "$type" == *"Zip archive"* ]]; then
-      echo "ZIP"
-      unzip "$package"
+	if [[ "$type" == *"Zip archive"* ]]; then
+	  echo "ZIP"
+	  unzip "$package"
 
-    elif [[ "$type" == *"tar archive"* ]]; then
-      echo "TAR"
-      tar -xzf "$package"
+	elif [[ "$type" == *"tar archive"* ]]; then
+	  echo "TAR"
+	  tar -xzf "$package"
 
-    elif [[ "$type" == *"gzip compressed"* ]]; then
-      echo "TAR.GZ"
-      tar -xzf "$package"
-    else
-      echo "UNKNOWN"
-    fi
+	elif [[ "$type" == *"gzip compressed"* ]]; then
+	  echo "TAR.GZ"
+	  tar -xzf "$package"
+	else
+	  error "UNKNOWN"
+	fi
 
-    chmod a+x "$package"
-    cp "$package" ~/.local/bin/
+	chmod a+x "$package"
+	cp "$package" ~/.local/bin/
 
-    popd >/dev/null
+	popd >/dev/null
 
-    rm -rf "$tmp_dir"
+	rm -rf "$tmp_dir"
   else
-    warn "${package} already installed, skipping."
+	warn "${package} already installed, skipping."
   fi
 }
 
 init() {
   sudo dnf -y install dnf-plugins-core \
-    curl gawk wget coreutils wget
+	curl gawk wget coreutils wget
 
   manual_package_install "starship" \
-    "https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-gnu.tar.gz"
+	"https://github.com/starship/starship/releases/latest/download/starship-x86_64-unknown-linux-gnu.tar.gz"
 
   manual_package_install "eza" \
-    "https://github.com/eza-community/eza/releases/latest/download/eza_x86_64-unknown-linux-gnu.tar.gz"
+	"https://github.com/eza-community/eza/releases/latest/download/eza_x86_64-unknown-linux-gnu.tar.gz"
 
   info "Enabling COPR repositories..."
 
-  sudo dnf copr enable -y varlad/zellij || true
   sudo dnf copr enable -y dejan/lazygit || true
   sudo dnf copr enable -y alternateved/keyd || true
   sudo dnf copr enable -y sdegler/hyprland || true
 
   # Enable RPM Fusion
-
   info "Adding RPM Fusion repositories..."
   FEDORA_VERSION=$(rpm -E %fedora)
 
   if ! rpm -q rpmfusion-free-release &>/dev/null; then
-    sudo dnf install -y \
-      https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-"${FEDORA_VERSION}".noarch.rpm \
-      https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-"${FEDORA_VERSION}".noarch.rpm
+	sudo dnf install -y \
+	  https://mirrors.rpmfusion.org/free/fedora/rpmfusion-free-release-"${FEDORA_VERSION}".noarch.rpm \
+	  https://mirrors.rpmfusion.org/nonfree/fedora/rpmfusion-nonfree-release-"${FEDORA_VERSION}".noarch.rpm
   fi
 
-  info "Installing Minimun Viable Packages."
-  sudo dnf install -y \
-    kitty btop fastfetch ncdu bat fd \
-    zoxide dust chafa fish
 }
 
 # =========================
@@ -120,12 +112,12 @@ install_single_font() {
   info "Installing $name..."
 
   if ! fc-list | grep -qi "$name"; then
-    info "Downloading $name..."
-    curl -o "$tmp_file" -L "$url"
-    unzip -o "$tmp_file" -d ~/.local/share/fonts/
-    rm "$tmp_file"
+	info "Downloading $name..."
+	curl -o "$tmp_file" -L "$url"
+	unzip -o "$tmp_file" -d ~/.local/share/fonts/
+	rm "$tmp_file"
   else
-    warn "$name already installed, skipping."
+	warn "$name already installed, skipping."
   fi
 }
 
@@ -133,13 +125,13 @@ install-fonts() {
   mkdir -p ~/.local/share/fonts/
 
   install_single_font "Maple Mono" \
-    "https://github.com/subframe7536/maple-font/releases/latest/download/MapleMono-NF-unhinted.zip"
+	"https://github.com/subframe7536/maple-font/releases/latest/download/MapleMono-NF-unhinted.zip"
 
   install_single_font "mononoki" \
-    "https://github.com/madmalik/mononoki/releases/latest/download/mononoki.zip"
+	"https://github.com/madmalik/mononoki/releases/latest/download/mononoki.zip"
 
   install_single_font "Symbols Nerd Font" \
-    "https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.zip"
+	"https://github.com/ryanoasis/nerd-fonts/releases/latest/download/NerdFontsSymbolsOnly.zip"
 
   fc-cache -vf ~/.local/share/fonts/
 
@@ -156,17 +148,17 @@ install-docker() {
   info "Installing Docker..."
 
   sudo dnf remove -y docker docker-client \
-    docker-client-latest docker-common \
-    docker-latest docker-latest-inforotate docker-logrotate \
-    docker-selinux docker-engine-selinux docker-engine
+	docker-client-latest docker-common \
+	docker-latest docker-latest-inforotate docker-logrotate \
+	docker-selinux docker-engine-selinux docker-engine
 
   sudo dnf-3 config-manager --add-repo \
-    https://download.docker.com/linux/fedora/docker-ce.repo
+	https://download.docker.com/linux/fedora/docker-ce.repo
 
   sudo dnf install -y \
-    docker-ce docker-ce-cli \
-    containerd.io docker-buildx-plugin \
-    docker-compose-plugin
+	docker-ce docker-ce-cli \
+	containerd.io docker-buildx-plugin \
+	docker-compose-plugin
 
   sudo systemctl enable --now docker
   sudo systemctl start docker
@@ -181,17 +173,22 @@ install-docker() {
 }
 
 # =========================
-# Install multimedia codecs
+# Install multimedia
 # =========================
 
-install-codecs() {
-  info "${GREEN}Installing Media Codecs... ${NC}"
-
+install-media() {
+  info "${GREEN}Installing Medias... ${NC}"
   sudo dnf install -y \
-    ffmpeg ffmpeg-libs --allowerasing
+	ffmpeg ffmpeg-libs --allowerasing
 
   sudo dnf group install -y \
-    sound-and-video
+	   sound-and-video
+
+  info "Installing Music packages..."
+
+  sudo dnf install -y \
+	   qsynth vmpk strawberry \
+	   qbittorrent obs-studio mpv
 }
 
 # =========================
@@ -209,10 +206,10 @@ remove-packages() {
   [ ${#installed[@]} -gt 0 ] && sudo dnf rm -y "${installed[@]}"
 
   sudo dnf rm -y \
-    plasma-discover dragon elisa
+	plasma-discover dragon elisa
 
   sudo dnf group remove -y \
-    kde-apps kde-pim kde-media
+	kde-apps kde-pim kde-media
 }
 
 # =========================
@@ -221,9 +218,11 @@ remove-packages() {
 
 install-packages() {
   info "Installing packages..."
+  info "Installing Minimun Viable Packages."
 
   sudo dnf install -y \
-    kitty qbittorrent obs-studio mpv
+	kitty btop fastfetch ncdu bat fd \
+	zoxide dust chafa fish
 }
 
 install-keyd() {
@@ -235,25 +234,18 @@ install-keyd() {
   sudo systemctl restart keyd
 }
 
-install-music() {
-  info "Installing Music packages..."
-
-  sudo dnf install -y \
-    qsynth vmpk strawberry
-}
-
 install-dev() {
   info "Initializing Dev Environment..."
 
   manual_package_install "neovide" \
-    "https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage"
-
-  sudo dnf install -y  clang clang-format \
-    neovim lazygit tmux uv cmake gcc \
-    tmux zellij make pipx
+	"https://github.com/neovide/neovide/releases/latest/download/neovide.AppImage"
 
   sudo dnf group install -y \
-    c-development development-tools
+	   c-development development-tools
+
+  sudo dnf install -y  clang clang-format \
+	   neovim lazygit tmux uv cmake gcc \
+	   tmux make pipx
 }
 
 install-doom() {
@@ -262,10 +254,10 @@ install-doom() {
   install-emacs
 
   if ! test -d ~/.config/emacs/; then
-    git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
-    ~/.config/emacs/bin/doom install
+	git clone --depth 1 https://github.com/doomemacs/doomemacs ~/.config/emacs
+	~/.config/emacs/bin/doom install
   else
-    warn "Doom Emacs already installed, skipping."
+	warn "Doom Emacs already installed, skipping."
   fi
 }
 
@@ -273,7 +265,7 @@ install-emacs-build() {
   info "Installing Emacs Build Sustems."
 
   sudo dnf install libgccjit-devel gnutls-devel \
-    libtree-sitter-devel
+	libtree-sitter-devel
 
 }
 
@@ -281,103 +273,104 @@ install-emacs() {
   info "Installing Emacs and dependencies..."
 
   sudo dnf install -y emacs pandoc shellcheck \
-    pipx tree-sitter clang-format \
-    bash-language-server python3-pip automake \
-    libpng-devel make poppler-devel cmake uv \
-    poppler-glib-devel zlib-devel pkgconf \
-    libvterm libtool pdflatex texlive-wrapfig \
-    texlive texlive-capt-of mupdf
+	pipx tree-sitter clang-format \
+	bash-language-server python3-pip automake \
+	libpng-devel make poppler-devel cmake uv \
+	poppler-glib-devel zlib-devel pkgconf \
+	libvterm libtool pdflatex texlive-wrapfig \
+	texlive texlive-capt-of mupdf
 
   manual_package_install "dasel" \
-    "https://github.com/TomWright/dasel/releases/latest/download/dasel_linux_amd64"
+	"https://github.com/TomWright/dasel/releases/latest/download/dasel_linux_amd64"
 
   pipx install isort pipenv black \
-    pyflakes nose pytest ruff ty \
-    ruff-lsp
+	pyflakes nose pytest ruff ty \
+	ruff-lsp
 }
 
 install-virt() {
   info "Installing Virtualisation Tools"
 
   sudo dnf install -y libvirt qemu-kvm \
-    virt-manager
+	virt-manager
 }
 
 install-vscode() {
   info "Installing Visual Studio Code..."
 
   sudo rpm --import https://packages.microsoft.com/keys/microsoft.asc &&
-    echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo >/dev/null
+	echo -e "[code]\nname=Visual Studio Code\nbaseurl=https://packages.microsoft.com/yumrepos/vscode\nenabled=1\nautorefresh=1\ntype=rpm-md\ngpgcheck=1\ngpgkey=https://packages.microsoft.com/keys/microsoft.asc" | sudo tee /etc/yum.repos.d/vscode.repo >/dev/null
 
   sudo dnf install -y \
-    code
+	code
 }
 
 for command in "$@"; do
   case $1 in
 
-    init)
-      # remove-packages
-      init
-      ;;
+	init)
+	  # remove-packages
+	  init
+	  ;;
 
-    all)
-      init
-      install-fonts
-      remove-packages
-      install-packages
-      install-dev
-      install-codecs
-      install-docker
-      install-vscode
-      install-keyd
-      install-doom
-      ;;
+	all)
+	  init
+	  install-fonts
+	  remove-packages
+	  install-packages
+	  install-dev
+	  install-media
+	  install-docker
+	  ;;
 
-    virt)
-      install-virt
-      ;;
+	media)
+		install-media
+		;;
 
-    keyd)
-      install-keyd
-      ;;
+	virt)
+	  install-virt
+	  ;;
 
-    fonts)
-      install-fonts
-      ;;
+	keyd)
+	  install-keyd
+	  ;;
 
-    code)
-      install-vscode
-      ;;
+	fonts)
+	  install-fonts
+	  ;;
 
-    dev)
-      install-dev
-      ;;
+	code)
+	  install-vscode
+	  ;;
 
-    docker)
-      install-docker
-      ;;
+	dev)
+	  install-dev
+	  ;;
 
-    doom)
-      install-doom
-      ;;
+	docker)
+	  install-docker
+	  ;;
 
-    emacs)
-      install-emacs
-      ;;
+	doom)
+	  install-doom
+	  ;;
 
-    *)
-      warn "Invalid input..."
-      info "Choose one of:
+	emacs)
+	  install-emacs
+	  ;;
+
+	*)
+	  warn "Invalid input..."
+	  info "Choose one of:
 	${LIGHTGREEN}init${NC}: Bootstrap new Fedora Environment.
 	${LIGHTGREEN}init-repos${NC}: Bootstrap useful repos.
 	${LIGHTGREEN}rm-packages${NC}: Remove packages I don't like.
-	${LIGHTGREEN}codecs${NC}: Bootstrap codecs.
+	${LIGHTGREEN}media${NC}: Bootstrap media.
 	${LIGHTGREEN}dev${NC}: Bootstrap Development Tools.
 	${LIGHTGREEN}code${NC}: Install Visual Studio Code.
 	${LIGHTGREEN}docker${NC}: Bootstrap Docker Installation.
 	"
-      ;;
+	  ;;
 
   esac
 done

@@ -6,6 +6,7 @@
   :straight t
   :init
   ;; Prefix map: C-c C <key>
+
   (defvar patsos-chezmoi-map (make-sparse-keymap)
 	"Keymap for chezmoi commands.")
   (global-set-key (kbd "C-c C") patsos-chezmoi-map)
@@ -37,17 +38,40 @@
 (defvar patsos-chezmoi-target-dir
   (expand-file-name "~/.config/emacs/"))
 
+(defvar patsos-chezmoi--queue nil "Pending (FILE . ARGS) jobs.")
+(defvar patsos-chezmoi--proc nil "Currently running chezmoi process.")
+(defvar patsos-chezmoi--timer nil)
+
 (defun patsos-chezmoi--run (file &rest args)
-  "Run `chezmoi ARGS...' asynchronously; FILE is only used in messages."
-  (let ((proc (apply #'start-process "chezmoi" nil "chezmoi" args)))
-	(set-process-query-on-exit-flag proc nil)
-	(set-process-sentinel
-	 proc
-	 (lambda (p _event)
-	   (when (and (memq (process-status p) '(exit signal))
-				  (not (zerop (process-exit-status p))))
-		 (message "chezmoi %s failed for %s"
-				  (car args) (file-name-nondirectory file)))))))
+  "Queue `chezmoi ARGS...' (FILE is for messages); runs one job at a time."
+  (let ((job (cons file args)))
+	(setq patsos-chezmoi--queue
+		  (append (delete job patsos-chezmoi--queue) (list job)))
+	(when (timerp patsos-chezmoi--timer)
+	  (cancel-timer patsos-chezmoi--timer))
+	(setq patsos-chezmoi--timer
+		  (run-with-idle-timer 0.5 nil #'patsos-chezmoi--next))))
+
+(defun patsos-chezmoi--next ()
+  "."
+  (unless (process-live-p patsos-chezmoi--proc)
+	(when-let* ((job (pop patsos-chezmoi--queue)))
+	  (let* ((file (car job))
+			 (args (cdr job))
+			 (buf (generate-new-buffer " *chezmoi-out*"))
+			 (proc (apply #'start-process "chezmoi" buf "chezmoi" args)))
+		(setq patsos-chezmoi--proc proc)
+		(set-process-query-on-exit-flag proc nil)
+		(set-process-sentinel
+		 proc
+		 (lambda (p _event)
+		   (when (memq (process-status p) '(exit signal))
+			 (unless (zerop (process-exit-status p))
+			   (message "chezmoi %s failed for %s: %s"
+						(car args) (file-name-nondirectory file)
+						(with-current-buffer buf (string-trim (buffer-string)))))
+			 (kill-buffer buf)
+			 (patsos-chezmoi--next))))))))
 
 (defun patsos-chezmoi-sync-on-save ()
   "Keep chezmoi source and target in sync in both directions.
