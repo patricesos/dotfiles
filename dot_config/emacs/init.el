@@ -198,5 +198,8 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 (require 'patsos-protmodeline)
 (patsos-protmodeline-mode 1)
 
+(setq patsos-protmodeline-show-position nil)          ; hide line:column
+(setq patsos-protmodeline-enable-which-function nil)  ; do not enable which-function
+
 (provide 'init)
 ;;; init.el ends here
