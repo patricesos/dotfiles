@@ -196,11 +196,10 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 (load custom-file 'noerror)
 
 (load-file "~/.config/emacs/lisp/patsos-protmodeline.el")
-
 (require 'patsos-protmodeline)
+
 (patsos-protmodeline-mode 1)
-(patsos-protmodeline-mode -1)
-(patsos-protmodeline-mode 1))
+
 (setq patsos-protmodeline-show-position nil)          ; hide line:column
 (setq patsos-protmodeline-enable-which-function nil)  ; do not enable which-function
 
