@@ -150,6 +150,7 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 
 (require 'patsos-font)
 (require 'patsos-emacs)
+;; (require 'patsos-org)
 (require 'patsos-nerd-icons)
 (require 'patsos-dashboard)
 (require 'patsos-doom-modeline)
@@ -160,7 +161,6 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 (require 'patsos-mingw)
 (require 'patsos-compile)
 (require 'patsos-treesitter)
-(require 'patsos-org)
 (require 'patsos-themes)
 
 (require 'patsos-completion)
@@ -181,6 +181,8 @@ Emacs stays usable; progress is shown in *patsos-install*.  Restart when done."
 
 (require 'patsos-outline)
 (require 'patsos-filetree)
+
+(require 'patsos-crux)
 
 ;;; Custom Configurations
 ;; (setopt patsos-font-name "Maple Mono NF")
